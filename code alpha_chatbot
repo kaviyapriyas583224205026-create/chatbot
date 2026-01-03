@@ -1,0 +1,41 @@
+import tkinter as tk
+
+# Function for chatbot replies
+def chatbot_reply(message):
+    message = message.lower()
+
+    if message == "hello":
+        return "Hi!"
+    elif message == "how are you":
+        return "I'm fine, thanks!"
+    elif message == "bye":
+        return "Goodbye!"
+    else:
+        return "I don't understand."
+
+# Function to send message
+def send_message():
+    user_message = entry.get()
+    if user_message == "":
+        return
+
+    chat_box.insert(tk.END, "You: " + user_message + "\n")
+    reply = chatbot_reply(user_message)
+    chat_box.insert(tk.END, "Bot: " + reply + "\n\n")
+
+    entry.delete(0, tk.END)
+
+# GUI setup
+window = tk.Tk()
+window.title("Basic Chatbot")
+
+chat_box = tk.Text(window, height=15, width=40)
+chat_box.pack(pady=10)
+
+entry = tk.Entry(window, width=30)
+entry.pack(side="left", padx=10)
+
+send_button = tk.Button(window, text="Send", command=send_message)
+send_button.pack(side="right", padx=10)
+
+window.mainloop()
